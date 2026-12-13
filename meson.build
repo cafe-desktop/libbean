@@ -154,11 +154,11 @@ if glib_minor_version % 2 == 1
   glib_minor_version = glib_minor_version + 1
 endif
 
-module_suffix = []
+module_kwargs = {}
 if build_machine.system() == 'darwin'
   config_h.set('OS_OSX', 1)
   add_languages('objc')
-  module_suffix = 'so'
+  module_kwargs += {'name_suffix': 'so'}
 endif
 
 # Detect and set symbol visibility

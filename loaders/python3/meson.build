@@ -42,5 +42,5 @@ python3_loader_sha = shared_module(
     pkglibdir,
     'loaders',
   ),
-  name_suffix: module_suffix
+  kwargs: module_kwargs
 )
