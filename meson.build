@@ -155,7 +155,7 @@ if glib_minor_version % 2 == 1
 endif
 
 module_kwargs = {}
-if build_machine.system() == 'darwin'
+if host_machine.system() == 'darwin'
   config_h.set('OS_OSX', 1)
   add_languages('objc')
   module_kwargs += {'name_suffix': 'so'}

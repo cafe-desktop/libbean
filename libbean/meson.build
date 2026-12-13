@@ -46,7 +46,7 @@ libbean_sources = files(
   'bean-utils.c',
 )
 
-if build_machine.system() == 'darwin'
+if host_machine.system() == 'darwin'
   libbean_sources += [
     'bean-utils-osx.m',
     'bean-utils-osx.h',
@@ -72,7 +72,7 @@ libbean_c_args = [
 libbean_link_args = [
 ]
 
-if build_machine.system() == 'darwin'
+if host_machine.system() == 'darwin'
   libbean_link_args += [
     '-Wl,-framework', '-Wl,Foundation',
     '-Wl,-framework', '-Wl,AppKit',
