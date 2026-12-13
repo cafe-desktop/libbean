@@ -25,8 +25,6 @@
 
 #include "config.h"
 
-#include <string.h>
-
 #include "bean-object-module.h"
 #include "bean-plugin-loader.h"
 
@@ -109,16 +107,7 @@ bean_object_module_load (GTypeModule *gmodule)
       gchar *path;
       GModuleFlags flags = 0;
 
-      path = g_module_build_path (priv->path, priv->module_name);
-
-      /* g_module_build_path() will add G_MODULE_SUFFIX to the path,
-       * however g_module_open() will only try to load the libtool archive
-       * if there is no suffix specified. So we remove G_MODULE_SUFFIX here
-       * which allows uninstalled builds to load plugins as well, as there
-       * is only the .la file in the build directory.
-       */
-      if (G_MODULE_SUFFIX[0] != '\0' && g_str_has_suffix (path, "." G_MODULE_SUFFIX))
-        path[strlen (path) - strlen (G_MODULE_SUFFIX) - 1] = '\0';
+      path = g_build_filename (priv->path, priv->module_name, NULL);
 
       if (priv->local_linkage)
         flags = G_MODULE_BIND_LOCAL;
