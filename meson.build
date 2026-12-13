@@ -215,9 +215,6 @@ if build_demos and not build_ctk_widgetry
 endif
 
 generate_gir = get_option('introspection')
-if generate_gir and not introspection_dep.found()
-  generate_gir = false
-endif
 
 build_lua51_loader = get_option('lua51')
 lua51_found = (luajit_dep.found() or lua51_dep.found()) and lua_lgi_found
