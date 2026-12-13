@@ -518,7 +518,7 @@ void
 bean_engine_garbage_collect (BeanEngine *engine)
 {
   BeanEnginePrivate *priv = GET_PRIV (engine);
-  gint i;
+  guint i;
 
   g_return_if_fail (BEAN_IS_ENGINE (engine));
 
@@ -589,7 +589,7 @@ bean_engine_dispose (GObject *object)
   BeanEngine *engine = BEAN_ENGINE (object);
   BeanEnginePrivate *priv = GET_PRIV (engine);
   GList *item;
-  gint i;
+  guint i;
 
   /* See bean_engine_unload_plugin_real() */
   priv->in_dispose = TRUE;
@@ -1719,7 +1719,7 @@ bean_engine_get_default (void)
 void
 _bean_engine_shutdown (void)
 {
-  gint i;
+  guint i;
 
   if (shutdown)
     return;

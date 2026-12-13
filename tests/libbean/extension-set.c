@@ -64,7 +64,7 @@ static BeanExtensionSet *
 testing_extension_set_new (BeanEngine *engine,
                            gint       *active)
 {
-  gint i;
+  guint i;
   BeanPluginInfo *info;
   BeanExtensionSet *extension_set;
 

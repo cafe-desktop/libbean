@@ -319,7 +319,7 @@ error:
 gint
 bean_utils_get_loader_id (const gchar *loader)
 {
-  gint i;
+  gsize i;
   gsize len;
   gchar lowercase[32];
 
@@ -337,7 +337,7 @@ bean_utils_get_loader_id (const gchar *loader)
   for (i = 0; i < G_N_ELEMENTS (all_plugin_loaders); ++i)
     {
       if (g_strcmp0 (lowercase, all_plugin_loaders[i]) == 0)
-        return i;
+        return (gint) i;
     }
 
   return -1;
