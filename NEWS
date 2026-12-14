@@ -1,3 +1,18 @@
+### libbean 2.3.0
+
+  * ci: some improvements
+  * bean-object-module: avoid deprecated g_module_build_path
+  * build:
+    - avoid future deprecation of list in shared_module name_suffix
+    - check host_machine, not build_machine, for darwin
+    - remove dead introspection fallback
+    - remove unused vapi option
+  * Fix comparisons of integer expressions of different signedness
+  * Fix -Wcast-function-type warnings
+  * Fix typo: Unkown -> Unknown
+  * update translations
+
+
 ### libbean 2.2.0
 
   * avoid deprecated GParameter
