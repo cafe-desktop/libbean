@@ -33,9 +33,9 @@
 
 
 static void
-test_extension_c_embedded (BeanEngine *engine)
+test_extension_c_embedded (BeanEngine     *engine,
+                           BeanPluginInfo *info)
 {
-  BeanPluginInfo *info;
   BeanExtension *extension;
 
   info = bean_engine_get_plugin_info (engine, "embedded");
@@ -75,10 +75,9 @@ test_extension_c_embedded (BeanEngine *engine)
 }
 
 static void
-test_extension_c_embedded_missing_symbol (BeanEngine *engine)
+test_extension_c_embedded_missing_symbol (BeanEngine     *engine,
+                                          BeanPluginInfo *info)
 {
-  BeanPluginInfo *info;
-
   testing_util_push_log_hook ("Failed to get '*does_not_exist*' "
                               "for module 'embedded-missing-symbol':*");
   testing_util_push_log_hook ("Error loading plugin 'embedded-missing-symbol'");
@@ -109,10 +108,9 @@ test_extension_c_instance_refcount (BeanEngine     *engine,
 }
 
 static void
-test_extension_c_nonexistent (BeanEngine *engine)
+test_extension_c_nonexistent (BeanEngine     *engine,
+                              BeanPluginInfo *info)
 {
-  BeanPluginInfo *info;
-
   testing_util_push_log_hook ("Failed to load module 'extension-c-nonexistent'*");
   testing_util_push_log_hook ("Error loading plugin 'extension-c-nonexistent'");
 
@@ -160,10 +158,9 @@ test_extension_c_local_linkage (BeanEngine     *engine,
 }
 
 static void
-test_extension_c_missing_symbol (BeanEngine *engine)
+test_extension_c_missing_symbol (BeanEngine     *engine,
+                                 BeanPluginInfo *info)
 {
-  BeanPluginInfo *info;
-
   testing_util_push_log_hook ("Failed to get 'bean_register_types' for "
                               "module 'extension-c-missing-symbol'*");
   testing_util_push_log_hook ("Error loading plugin "

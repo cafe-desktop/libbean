@@ -73,8 +73,7 @@ test_runner  (TestFixture   *fixture,
   g_assert (fixture->info != NULL);
   g_assert (bean_engine_load_plugin (fixture->engine, fixture->info));
 
-  ((void (*) (BeanEngine *, BeanPluginInfo *)) data) (fixture->engine,
-                                                      fixture->info);
+  ((TestingExtensionTestFunc) data) (fixture->engine, fixture->info);
 }
 
 static void
@@ -424,9 +423,10 @@ run_in_multiple_threads (GFunc    func,
 }
 
 static void
-multiple_threads_loaders_in_thread (guint    nth_thread G_GNUC_UNUSED,
-                                    gboolean use_nonglobal_loaders)
+multiple_threads_loaders_in_thread (gpointer nth_thread G_GNUC_UNUSED,
+                                    gpointer user_data)
 {
+  gboolean use_nonglobal_loaders = GPOINTER_TO_INT (user_data);
   gint i, j;
   BeanEngine *engine;
   BeanPluginInfo *info;
@@ -462,7 +462,7 @@ static void
 test_extension_multiple_threads_global_loaders (BeanEngine     *engine G_GNUC_UNUSED,
 						BeanPluginInfo *info G_GNUC_UNUSED)
 {
-  run_in_multiple_threads ((GFunc) multiple_threads_loaders_in_thread,
+  run_in_multiple_threads (multiple_threads_loaders_in_thread,
                            GINT_TO_POINTER (FALSE));
 }
 
@@ -470,14 +470,15 @@ static void
 test_extension_multiple_threads_nonglobal_loaders (BeanEngine     *engine G_GNUC_UNUSED,
 						   BeanPluginInfo *info G_GNUC_UNUSED)
 {
-  run_in_multiple_threads ((GFunc) multiple_threads_loaders_in_thread,
+  run_in_multiple_threads (multiple_threads_loaders_in_thread,
                            GINT_TO_POINTER (TRUE));
 }
 
 static void
-multiple_threads_callbacks_in_thread (guint            nth_thread G_GNUC_UNUSED,
-                                      BeanActivatable *activatable)
+multiple_threads_callbacks_in_thread (gpointer nth_thread G_GNUC_UNUSED,
+                                      gpointer user_data)
 {
+  BeanActivatable *activatable = user_data;
   gint i;
 
   for (i = 0; i < 100; ++i)
@@ -495,7 +496,7 @@ test_extension_multiple_threads_callbacks (BeanEngine     *engine,
                                             BEAN_TYPE_ACTIVATABLE,
                                             NULL);
 
-  n_threads = run_in_multiple_threads ((GFunc) multiple_threads_callbacks_in_thread,
+  n_threads = run_in_multiple_threads (multiple_threads_callbacks_in_thread,
                                        extension);
 
   g_object_get (extension, "update-count", &update_count, NULL);
@@ -722,8 +723,8 @@ testing_extension_callable (const gchar *loader)
 }
 
 void
-testing_extension_add (const gchar   *path,
-                       GTestDataFunc  func)
+testing_extension_add (const gchar               *path,
+                       TestingExtensionTestFunc   func)
 {
   g_test_add (path, TestFixture, (gpointer) func,
               test_setup, test_runner, test_teardown);

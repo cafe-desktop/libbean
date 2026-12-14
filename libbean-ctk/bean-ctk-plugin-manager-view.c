@@ -537,7 +537,8 @@ static void
 plugin_icon_data_func (CtkTreeViewColumn *column G_GNUC_UNUSED,
                        CtkCellRenderer   *cell,
                        CtkTreeModel      *model,
-                       CtkTreeIter       *iter)
+                       CtkTreeIter       *iter,
+                       gpointer           user_data G_GNUC_UNUSED)
 {
   GIcon *icon_gicon;
   gchar *icon_stock_id;
@@ -600,7 +601,7 @@ bean_ctk_plugin_manager_view_init (BeanCtkPluginManagerView *view)
   ctk_tree_view_column_pack_start (column, cell, FALSE);
   g_object_set (cell, "stock-size", CTK_ICON_SIZE_SMALL_TOOLBAR, NULL);
   ctk_tree_view_column_set_cell_data_func (column, cell,
-                                           (CtkTreeCellDataFunc) plugin_icon_data_func,
+                                           plugin_icon_data_func,
                                            NULL, NULL);
 
   cell = ctk_cell_renderer_text_new ();

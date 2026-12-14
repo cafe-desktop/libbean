@@ -92,6 +92,16 @@ test_engine_dispose (BeanEngine *engine)
 }
 
 static void
+test_engine_get_default_init (GTypeInstance *instance G_GNUC_UNUSED,
+                              gpointer       g_class G_GNUC_UNUSED)
+{
+  /* A GInstanceInitFunc returns no value, so bean_engine_get_default()
+   * cannot be registered directly as the instance init function.
+   */
+  bean_engine_get_default ();
+}
+
+static void
 test_engine_get_default (void)
 {
   GType the_type;
@@ -114,7 +124,7 @@ test_engine_get_default (void)
                                             "TestEngineGetDefault",
                                             sizeof (BeanEngineClass), NULL,
                                             sizeof (BeanEngine),
-                                            (GInstanceInitFunc) bean_engine_get_default,
+                                            test_engine_get_default_init,
                                             0);
   test_engine = BEAN_ENGINE (g_object_new (the_type, NULL));
 
