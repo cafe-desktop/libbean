@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libbean master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-21 01:49+0100\n"
+"POT-Creation-Date: 2026-12-14 08:07+0100\n"
 "PO-Revision-Date: 2019-12-25 02:32+0100\n"
 "Last-Translator: Fran Dieguez <frandieguez@gnome.org>\n"
 "Language-Team: Galician <gnome-l10n-gl@gnome.org>\n"
@@ -112,16 +112,16 @@ msgstr "Ac_tivar todos"
 msgid "_Disable All"
 msgstr "_Desactivar todos"
 
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:575
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:576
 msgid "Enabled"
 msgstr "Activado"
 
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:596
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:597
 msgid "Plugin"
 msgstr "Engadido"
 
 #. Avoid having markup in a translated string
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:683
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:684
 #, c-format
 msgid "The plugin “%s” could not be loaded"
 msgstr "Non foi posíbel cargar o engadido «%s»"
@@ -129,7 +129,7 @@ msgstr "Non foi posíbel cargar o engadido «%s»"
 #. Keep separate because some translations do special things
 #. * for the ':' and might accidentally not keep the space after it
 #.
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:689
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:690
 #, c-format
 msgid "An error occurred: %s"
 msgstr "Produciuse un erro:%s"

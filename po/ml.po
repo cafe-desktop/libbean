@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libbean master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-21 01:49+0100\n"
+"POT-Creation-Date: 2026-12-14 08:07+0100\n"
 "PO-Revision-Date: 2018-10-28 22:24+0800\n"
 "Last-Translator: Manilal K M <libregeek@gmail.com>\n"
 "Language-Team: Malayalam <discuss@lists.smc.org.in>\n"
@@ -108,16 +108,16 @@ msgstr "എല്ലാം പ്രവര്‍ത്തന സജ്ജമാ�
 msgid "_Disable All"
 msgstr "എല്ലാം നിര്‍വീര്യമാക്കുക (_D)"
 
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:575
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:576
 msgid "Enabled"
 msgstr "പ്രവര്‍ത്തന സജ്ജം"
 
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:596
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:597
 msgid "Plugin"
 msgstr "സംയോജകം"
 
 #. Avoid having markup in a translated string
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:683
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:684
 #, c-format
 msgid "The plugin “%s” could not be loaded"
 msgstr ""
@@ -125,7 +125,7 @@ msgstr ""
 #. Keep separate because some translations do special things
 #. * for the ':' and might accidentally not keep the space after it
 #.
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:689
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:690
 #, c-format
 msgid "An error occurred: %s"
 msgstr "ഒരു പിശക് സംഭവിച്ചു: %s"

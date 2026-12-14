@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libbean master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-21 01:49+0100\n"
+"POT-Creation-Date: 2026-12-14 08:07+0100\n"
 "PO-Revision-Date: 2019-08-16 18:40+0200\n"
 "Last-Translator: Marek Černocký <marek@manet.cz>\n"
 "Language-Team: Czech <gnome-cs-list@gnome.org>\n"
@@ -109,16 +109,16 @@ msgstr "Po_volit vše"
 msgid "_Disable All"
 msgstr "Za_kázat vše"
 
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:575
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:576
 msgid "Enabled"
 msgstr "Povolen"
 
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:596
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:597
 msgid "Plugin"
 msgstr "Zásuvný modul"
 
 #. Avoid having markup in a translated string
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:683
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:684
 #, c-format
 msgid "The plugin “%s” could not be loaded"
 msgstr "Zásuvný modul „%s“ nemohl být načten"
@@ -126,7 +126,7 @@ msgstr "Zásuvný modul „%s“ nemohl být načten"
 #. Keep separate because some translations do special things
 #. * for the ':' and might accidentally not keep the space after it
 #.
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:689
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:690
 #, c-format
 msgid "An error occurred: %s"
 msgstr "Vyskytla se chyba: %s"

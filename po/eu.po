@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libbean master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-21 01:49+0100\n"
+"POT-Creation-Date: 2026-12-14 08:07+0100\n"
 "PO-Revision-Date: 2019-08-11 10:00+0100\n"
 "Last-Translator: Asier Sarasua Garmendia <asier.sarasua@gmail.com>\n"
 "Language-Team: Basque <librezale@librezale.eus>\n"
@@ -110,16 +110,16 @@ msgstr "_Gaitu denak"
 msgid "_Disable All"
 msgstr "_Desgaitu denak"
 
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:575
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:576
 msgid "Enabled"
 msgstr "Gaituta"
 
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:596
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:597
 msgid "Plugin"
 msgstr "Plugina"
 
 #. Avoid having markup in a translated string
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:683
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:684
 #, c-format
 msgid "The plugin “%s” could not be loaded"
 msgstr "Ezin izan da “%s” plugina kargatu"
@@ -127,7 +127,7 @@ msgstr "Ezin izan da “%s” plugina kargatu"
 #. Keep separate because some translations do special things
 #. * for the ':' and might accidentally not keep the space after it
 #.
-#: libbean-ctk/bean-ctk-plugin-manager-view.c:689
+#: libbean-ctk/bean-ctk-plugin-manager-view.c:690
 #, c-format
 msgid "An error occurred: %s"
 msgstr "Errorea gertatu da: %s"
